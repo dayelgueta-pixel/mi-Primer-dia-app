@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primer Día - Onboarding en Retail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafb;
+            color: #1a1a1a;
+        }
+
+        :root {
+            --calipso: #0099CC;
+            --verde-agua: #00CC99;
+            --azul-marino: #003366;
+            --blanco: #FFFFFF;
+            --gris-claro: #f0f2f5;
+            --gris-medio: #9ca3af;
+            --gris-oscuro: #4b5563;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--calipso) 0%, var(--verde-agua) 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 153, 204, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .header-points {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        /* TABS */
+        .tabs-container {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 12px;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .tab {
+            padding: 14px 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gris-medio);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab.active {
+            color: var(--verde-agua);
+            border-bottom-color: var(--verde-agua);
+        }
+
+        .tab:hover {
+            color: var(--calipso);
+        }
+
+        .tab-icon {
+            font-size: 16px;
+        }
+
+        /* CONTAINER */
+        .container {
+            padding: 0 12px 100px 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--azul-marino);
+        }
+
+        .section-icon {
+            font-size: 20px;
+        }
+
+        /* CARDS */
+        .puntos-card {
+            background: linear-gradient(135deg, rgba(0, 204, 153, 0.1) 0%, rgba(0, 153, 204, 0.05) 100%);
+            border: 2px solid var(--verde-agua);
+            border-radius: 14px;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .puntos-numero {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--verde-agua);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .puntos-label {
+            font-size: 13px;
+            color: var(--gris-medio);
+            font-weight: 500;
+        }
+
+        /* VIDEO ITEM */
+        .video-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .video-item:hover {
+            border-color: var(--calipso);
+            box-shadow: 0 4px 12px rgba(0, 153, 204, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .video-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .video-content {
+            flex: 1;
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--azul-marino);
+            margin-bottom: 4px;
+        }
+
+        .video-duration {
+            font-size: 12px;
+            color: var(--gris-medio);
+        }
+
+        .video-action {
+            color: var(--calipso);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* CHECKLIST */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--verde-agua);
+        }
+
+        .checklist-item.completed {
+            background: linear-gradient(135deg, rgba(0, 204, 153, 0.08) 0%, rgba(0, 204, 153, 0.03) 100%);
+            border-color: var(--verde-agua);
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #d1d5db;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item.completed .checkbox {
+            background: var(--verde-agua);
+            border-color: var(--verde-agua);
+            color: white;
+        }
+
+        .checklist-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gris-oscuro);
+            flex: 1;
+        }
+
+        .checklist-item.completed .checklist-label {
+            color: var(--gris-medio);
+            text-decoration: line-through;
+        }
+
+        /* PROGRESO */
+        .progreso-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .progreso-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--azul-marino);
+        }
+
+        .progreso-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progreso-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--calipso) 0%, var(--verde-agua) 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* BADGES */
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(0, 153, 204, 0.1) 0%, rgba(0, 204, 153, 0.1) 100%);
+            border: 1px solid rgba(0, 153, 204, 0.3);
+            border-radius: 10px;
+            padding: 16px 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .badge:hover {
+            border-color: var(--verde-agua);
+            box-shadow: 0 4px 12px rgba(0, 204, 153, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .badge-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .badge-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--azul-marino);
+        }
+
+        /* DASHBOARD GERENTE */
+        .dashboard-info {
+            background: linear-gradient(135deg, rgba(0, 153, 204, 0.08) 0%, rgba(0, 204, 153, 0.08) 100%);
+            border-left: 4px solid var(--calipso);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--gris-oscuro);
+        }
+
+        .empleado-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .empleado-nombre {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--azul-marino);
+            margin-bottom: 12px;
+        }
+
+        .empleado-metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .empleado-metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-value {
+            color: var(--verde-agua);
+            font-weight: 700;
+        }
+
+        /* ALERTA */
+        .alerta {
+            background: #fff5f5;
+            border-left: 4px solid #ff4757;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #c41e3a;
+        }
+
+        .alerta-icon {
+            margin-right: 6px;
+        }
+
+        /* ACCIONES */
+        .acciones-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 12px;
+            color: var(--gris-oscuro);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .acciones-item:last-child {
+            border-bottom: none;
+        }
+
+        .acciones-check {
+            color: var(--verde-agua);
+            font-weight: 700;
+        }
+
+        /* VALORES */
+        .valor-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .valor-titulo {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--azul-marino);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .valor-icon {
+            font-size: 18px;
+        }
+
+        .valor-desc {
+            font-size: 12px;
+            color: var(--gris-medio);
+            line-height: 1.5;
+        }
+
+        /* BENEFICIOS */
+        .beneficio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 12px;
+            color: var(--gris-oscuro);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .beneficio-item:last-child {
+            border-bottom: none;
+        }
+
+        .beneficio-check {
+            color: var(--verde-agua);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* FEEDBACK */
+        .feedback-box {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        .feedback-author {
+            font-weight: 700;
+            color: var(--azul-marino);
+            margin-bottom: 4px;
+        }
+
+        /* EQUIPO */
+        .equipo-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .equipo-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .equipo-info {
+            flex: 1;
+        }
+
+        .equipo-nombre {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--azul-marino);
+            margin-bottom: 2px;
+        }
+
+        .equipo-rol {
+            font-size: 11px;
+            color: var(--gris-medio);
+        }
+
+        /* BOTONES */
+        .btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--calipso) 0%, var(--verde-agua) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 153, 204, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* SOS BUTTON */
+        .sos-button {
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, #ff4757 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .sos-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(255, 71, 87, 0.5);
+        }
+
+        /* FOOTER */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 10px;
+            color: var(--gris-medio);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--calipso);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px 100px 10px;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            .tab {
+                font-size: 12px;
+                gap: 4px;
+            }
+
+            .puntos-numero {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div class="header-left">
+                    <div class="logo">📱</div>
+                    <div>
+                        <div class="header-title">Mi Primer Día</div>
+                    </div>
+                </div>
+                <div class="header-points">0 pts</div>
+            </div>
+            <div class="header-subtitle">Bienvenido al equipo</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-container">
+        <ul class="tabs">
+            <li class="tab active" onclick="switchTab(0)">
+                <span class="tab-icon">🎯</span>
+                <span>Inducción</span>
+            </li>
+            <li class="tab" onclick="switchTab(1)">
+                <span class="tab-icon">🔗</span>
+                <span>Integración</span>
+            </li>
+            <li class="tab" onclick="switchTab(2)">
+                <span class="tab-icon">📊</span>
+                <span>Gerente</span>
+            </li>
+            <li class="tab" onclick="switchTab(3)">
+                <span class="tab-icon">🏢</span>
+                <span>Cultura</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- TAB 1: INDUCCIÓN -->
+    <div class="tab-content active">
+        <div class="container">
+            <!-- Puntos -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">⭐</span>
+                    <span>Tus Puntos</span>
+                </div>
+                <div class="puntos-card">
+                    <div class="puntos-numero">0</div>
+                    <div class="puntos-label">Puntos acumulados</div>
+                </div>
+            </div>
+
+            <!-- Videos -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📺</span>
+                    <span>Videos de Inducción</span>
+                </div>
+                <div class="video-item" onclick="playVideo('Bienvenida - Conoce la empresa')">
+                    <div class="video-icon">🎬</div>
+                    <div class="video-content">
+                        <div class="video-title">Bienvenida - Conoce la empresa</div>
+                        <div class="video-duration">⏱️ 2:15 min | Click para ver</div>
+                    </div>
+                    <div class="video-action">▶</div>
+                </div>
+                <div class="video-item" onclick="playVideo('Valores corporativos y misión')">
+                    <div class="video-icon">🎬</div>
+                    <div class="video-content">
+                        <div class="video-title">Valores corporativos y misión</div>
+                        <div class="video-duration">⏱️ 3:00 min | Click para ver</div>
+                    </div>
+                    <div class="video-action">▶</div>
+                </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">✅</span>
+                    <span>Checklist del Primer Día</span>
+                </div>
+                <div class="checklist-item completed" onclick="toggleCheck(this)">
+                    <div class="checkbox">✓</div>
+                    <div class="checklist-label">Recibir uniforme</div>
+                </div>
+                <div class="checklist-item completed" onclick="toggleCheck(this)">
+                    <div class="checkbox">✓</div>
+                    <div class="checklist-label">Foto para credencial</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Conocer el área de caja</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Entrenamiento de sistema POS</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Reunión con gerente</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Firma de documentos</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Asignación de turno</div>
+                </div>
+            </div>
+
+            <!-- Tareas Diarias -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📋</span>
+                    <span>Tareas Diarias</span>
+                </div>
+                <div class="checklist-item completed" onclick="toggleCheck(this)">
+                    <div class="checkbox">✓</div>
+                    <div class="checklist-label">Llegar 15 minutos antes</div>
+                </div>
+                <div class="checklist-item completed" onclick="toggleCheck(this)">
+                    <div class="checkbox">✓</div>
+                    <div class="checklist-label">Revisar punto de venta</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Limpiar área de trabajo</div>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-label">Ayudar a clientes</div>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">💬</span>
+                    <span>Feedback de tu Mentor</span>
+                </div>
+                <div class="feedback-box">
+                    <div class="feedback-author">📌 Tu: ¡Muy bien! Todos son muy amables.</div>
+                    <div>Juan: Excelente. Mañana practicaremos con la caja. Cualquier duda me avísas.</div>
+                </div>
+                <textarea style="width: 100%; padding: 10px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 12px; resize: none; height: 70px;" placeholder="Deja tu feedback para tu mentor..."></textarea>
+                <button class="btn btn-primary">Enviar Feedback</button>
+            </div>
+
+            <!-- Tu Equipo -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">👥</span>
+                    <span>Tu Equipo</span>
+                </div>
+                <div class="equipo-card">
+                    <div class="equipo-avatar" style="background: linear-gradient(135deg, #0099CC, #00CC99);">JH</div>
+                    <div class="equipo-info">
+                        <div class="equipo-nombre">Juan Hernández</div>
+                        <div class="equipo-rol">Tu mentor - Gerente de tienda</div>
+                    </div>
+                </div>
+                <div class="equipo-card">
+                    <div class="equipo-avatar" style="background: linear-gradient(135deg, #00CC99, #0099CC);">MC</div>
+                    <div class="equipo-info">
+                        <div class="equipo-nombre">María Campos</div>
+                        <div class="equipo-rol">Supervisora de ventas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: INTEGRACIÓN -->
+    <div class="tab-content">
+        <div class="container">
+            <!-- Progreso -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📈</span>
+                    <span>Tu Progreso</span>
+                </div>
+                <div class="progreso-item">
+                    <div class="progreso-label">
+                        <span>Inducción completada</span>
+                        <span style="color: var(--verde-agua);">25%</span>
+                    </div>
+                    <div class="progreso-bar">
+                        <div class="progreso-fill" style="width: 25%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insignias -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🏆</span>
+                    <span>Insignias Ganadas</span>
+                </div>
+                <div class="badges-container">
+                    <div class="badge">
+                        <div class="badge-icon">🎉</div>
+                        <div class="badge-name">Bienvenida</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">🚀</div>
+                        <div class="badge-name">Primer Día</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">⭐</div>
+                        <div class="badge-name">Experto</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">🎓</div>
+                        <div class="badge-name">Mentor</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">💰</div>
+                        <div class="badge-name">Vendedor</div>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon">✨</div>
+                        <div class="badge-name">Estrella</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Mentor -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">💝</span>
+                    <span>Feedback de tu Mentor</span>
+                </div>
+                <div class="feedback-box">
+                    <div class="feedback-author">Juan (tu mentor): Excelente, tienes buena actitud. ¿Cómo te sientes?</div>
+                    Vas muy bien en tu primer día. Sigue así.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: GERENTE -->
+    <div class="tab-content">
+        <div class="container">
+            <!-- Info -->
+            <div class="section">
+                <div class="dashboard-info">
+                    ⚡ Este módulo permite al gerente monitorear el progreso del empleado en tiempo real.
+                </div>
+            </div>
+
+            <!-- Empleado -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">👨‍💼</span>
+                    <span>Empleado: Nuevo Trabajador</span>
+                </div>
+                <div class="empleado-card">
+                    <div class="empleado-nombre">Nuevo Trabajador</div>
+                    <div class="empleado-metric">
+                        <span>Progreso General</span>
+                        <span class="metric-value">25%</span>
+                    </div>
+                    <div class="empleado-metric">
+                        <span>Tareas Completadas</span>
+                        <span class="metric-value">2/8</span>
+                    </div>
+                    <div class="empleado-metric">
+                        <span>Puntos Acumulados</span>
+                        <span class="metric-value">0</span>
+                    </div>
+                    <div class="empleado-metric">
+                        <span>Última actividad</span>
+                        <span class="metric-value">Hace 5 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">⚠️</span>
+                    <span>Alertas</span>
+                </div>
+                <div class="alerta">
+                    <span class="alerta-icon">⚠️</span>
+                    El empleado ha visto solo 1 de 3 videos. Recordar importancia de videos.
+                </div>
+            </div>
+
+            <!-- Acciones Recomendadas -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">✅</span>
+                    <span>Acciones Recomendadas</span>
+                </div>
+                <div class="acciones-item">
+                    <span class="acciones-check">✓</span>
+                    <span>Realizar checkpoint a día 15</span>
+                </div>
+                <div class="acciones-item">
+                    <span class="acciones-check">✓</span>
+                    <span>Asignar mentor dedicado</span>
+                </div>
+                <div class="acciones-item">
+                    <span class="acciones-check">✓</span>
+                    <span>Programar reunión de evaluación día 30</span>
+                </div>
+                <button class="btn btn-primary">Enviar Recordatorio</button>
+            </div>
+
+            <!-- Contactar -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📞</span>
+                    <span>Contactar Empleado</span>
+                </div>
+                <button class="btn btn-primary" onclick="alert('Enviando mensaje...')">📱 Enviar Mensaje</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: CULTURA -->
+    <div class="tab-content">
+        <div class="container">
+            <!-- Valores -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">💎</span>
+                    <span>Nuestros Valores</span>
+                </div>
+                <div class="valor-card">
+                    <div class="valor-titulo">
+                        <span class="valor-icon">🤝</span>
+                        <span>Trabajo en Equipo</span>
+                    </div>
+                    <div class="valor-desc">Creemos que juntos somos más fuertes. La colaboración es la base de nuestro éxito.</div>
+                </div>
+                <div class="valor-card">
+                    <div class="valor-titulo">
+                        <span class="valor-icon">⭐</span>
+                        <span>Excelencia</span>
+                    </div>
+                    <div class="valor-desc">Nos comprometemos a entregar lo mejor en cada interacción con nuestros clientes.</div>
+                </div>
+                <div class="valor-card">
+                    <div class="valor-titulo">
+                        <span class="valor-icon">🌟</span>
+                        <span>Integridad</span>
+                    </div>
+                    <div class="valor-desc">Actuamos con honestidad y transparencia en todas nuestras acciones.</div>
+                </div>
+            </div>
+
+            <!-- Beneficios -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🎁</span>
+                    <span>Beneficios del Puesto</span>
+                </div>
+                <div class="beneficio-item">
+                    <span class="beneficio-check">✓</span>
+                    <span>Descuento del 25% en productos</span>
+                </div>
+                <div class="beneficio-item">
+                    <span class="beneficio-check">✓</span>
+                    <span>Plan de capacitación continua</span>
+                </div>
+                <div class="beneficio-item">
+                    <span class="beneficio-check">✓</span>
+                    <span>Bonos por desempeño</span>
+                </div>
+                <div class="beneficio-item">
+                    <span class="beneficio-check">✓</span>
+                    <span>Cobertura médica básica</span>
+                </div>
+                <div class="beneficio-item">
+                    <span class="beneficio-check">✓</span>
+                    <span>Oportunidades de crecimiento</span>
+                </div>
+            </div>
+
+            <!-- Opinion -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">💭</span>
+                    <span>Tu Opinión Importante</span>
+                </div>
+                <textarea style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 12px; resize: none; height: 80px; margin-bottom: 10px;" placeholder="¿Cómo te sientes en tu primer día? Tus comentarios nos ayudan a mejorar..."></textarea>
+                <button class="btn btn-primary">Enviar Opinión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOS BUTTON -->
+    <button class="sos-button" onclick="alert('¡Hemos notificado a tu supervisor! Te ayudaremos pronto.')">SOS</button>
+
+    <!-- FOOTER -->
+    <nav class="footer-nav">
+        <a class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div>Inicio</div>
+        </a>
+        <a class="nav-item">
+            <div class="nav-icon">📚</div>
+            <div>Cursos</div>
+        </a>
+        <a class="nav-item">
+            <div class="nav-icon">🏆</div>
+            <div>Logros</div>
+        </a>
+        <a class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div>Perfil</div>
+        </a>
+    </nav>
+
+    <script>
+        function switchTab(index) {
+            const contents = document.querySelectorAll('.tab-content');
+            const tabs = document.querySelectorAll('.tab');
+
+            contents.forEach(c => c.classList.remove('active'));
+            tabs.forEach(t => t.classList.remove('active'));
+
+            contents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+
+        function toggleCheck(element) {
+            element.classList.toggle('completed');
+        }
+
+        function playVideo(title) {
+            alert('Reproduciendo: ' + title);
+        }
+
+        document.querySelectorAll('.nav-item').forEach((item, index) => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
